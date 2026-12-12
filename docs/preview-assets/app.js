@@ -139,7 +139,10 @@ function renderProjects() {
       img.src = mediaURL(project, cover);
       img.alt = project.title;
       img.loading = 'lazy';
-      card.append(img);
+      const coverButton = button('', () => openDetails(project), 'project-cover-button');
+      coverButton.setAttribute('aria-label', 'View project: ' + project.title);
+      coverButton.append(img);
+      card.append(coverButton);
     } else if (video) {
       const clip = element('video', '', 'cover');
       clip.src = mediaURL(project, video);
@@ -226,7 +229,25 @@ for (const dialog of document.querySelectorAll('dialog')) {
 document.querySelectorAll('[data-close]').forEach(control => {
   control.addEventListener('click', () => document.getElementById(control.dataset.close).close());
 });
-$('#details')?.addEventListener('close', () => $('#detail-content').replaceChildren());
+const detailsDialog = $('#details');
+let pressedBackdrop = false;
+function outsideDetails(event) {
+  if (event.target !== detailsDialog) return false;
+  const bounds = detailsDialog.getBoundingClientRect();
+  return event.clientX < bounds.left || event.clientX >= bounds.right ||
+    event.clientY < bounds.top || event.clientY >= bounds.bottom;
+}
+detailsDialog?.addEventListener('pointerdown', event => {
+  pressedBackdrop = outsideDetails(event);
+});
+detailsDialog?.addEventListener('click', event => {
+  if (pressedBackdrop && outsideDetails(event)) detailsDialog.close();
+  pressedBackdrop = false;
+});
+detailsDialog?.addEventListener('close', () => {
+  pressedBackdrop = false;
+  $('#detail-content').replaceChildren();
+});
 $('#add')?.addEventListener('click', () => openEditor());
 for (const category of categories) {
   $('#filters')?.append(button(category, () => {
@@ -504,12 +525,17 @@ if (hero && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preferen
 }
 
 const softwareOrbit = $('.software-orbit');
-if (softwareOrbit) {
+const outerRing = $('.hero-orbit');
+if (softwareOrbit && outerRing) {
+  const ringLayer = element('div', '', 'hero-ring-layer');
+  outerRing.before(ringLayer);
+  for (const ring of document.querySelectorAll('.hero-orbit')) ringLayer.append(ring);
+  softwareOrbit.remove();
   const orbitNames = ['3ds Max', 'After Effects', 'Photoshop', 'Maya', 'Illustrator', 'Substance Painter'];
   const tiles = orbitNames.map(name => {
     const tile = element('span', '', 'orbit-tile');
     showLogo(tile, appLogos[name], name === '3ds Max' ? '3ds' : name.slice(0, 2));
-    softwareOrbit.append(tile);
+    outerRing.append(tile);
     return tile;
   });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -518,16 +544,15 @@ if (softwareOrbit) {
   let angle = 0;
 
   function drawOrbit() {
-    const width = softwareOrbit.clientWidth;
-    const radius = width * 0.40;
+    const radiusX = outerRing.clientWidth / 2;
+    const radiusY = outerRing.clientHeight / 2;
     tiles.forEach((tile, index) => {
       const position = angle + index * Math.PI * 2 / tiles.length;
-      const depth = Math.sin(position);
-      tile.style.transform = 'translate3d(' + Math.cos(position) * radius + 'px,' +
-        depth * 27 + 'px,' + (30 + depth * 125) + 'px) scale(' + (0.87 + depth * 0.13) + ')';
-      tile.style.opacity = String(0.66 + (depth + 1) * 0.17);
+      tile.style.transform = 'translate(-50%, -50%) translate(' +
+        Math.cos(position) * radiusX + 'px, ' + Math.sin(position) * radiusY + 'px)';
     });
   }
+
 
   function animateOrbit(now) {
     if (previousTime !== undefined) angle += Math.min(now - previousTime, 40) * 0.00051;
@@ -547,3 +572,5 @@ if (softwareOrbit) {
   addEventListener('resize', drawOrbit, {passive:true});
   updateOrbit();
 }
+
+// Ring path and project interactions

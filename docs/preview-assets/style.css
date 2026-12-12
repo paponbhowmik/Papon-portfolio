@@ -266,3 +266,22 @@ body[data-page=home] .hero-art {
   .about-portrait-stage {min-height:0}
   .about-portrait {width:min(88%, 305px)}
 }
+
+/* Rear ring and clickable project covers */
+.hero-ring-layer {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  perspective:960px;
+  transform:translateZ(-1px);
+}
+.hero-ring-layer .orbit-tile {top:50%;left:50%;margin:0}
+.project-cover-button {
+  display:block;
+  width:100%;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+}
+.project-cover-button:focus-visible {outline-offset:-3px}
