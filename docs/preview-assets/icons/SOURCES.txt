@@ -1,0 +1,17 @@
+Devicon 2.18.0 icons. License supplied alongside these assets.
+https://www.npmjs.com/package/devicon/v/2.18.0
+
+Other application marks
+3ds Max 2026: https://www.wellent.com/olshop_data/user/72/images/60_p0183648a-87a0-4eb5-8af7-0d29cea8927f.png.webp
+ZBrush: https://apps.apple.com/us/app/zbrush/id6612028716
+RizomUV: https://oss.usoftclub.com/store/2024/93fca202412191010073676.png
+Substance Painter: https://www.macapp.org/substance-3d-painter/
+Moho: https://www.pie-menu.com/apps/moho.png
+
+Maya 2027: https://img.macxzb.com/2026/03/Maya2027s.png
+
+Adobe product marks
+aftereffects: https://www.adobe.com/cc-shared/assets/img/product-icons/svg/after-effects-40.svg
+photoshop: https://www.adobe.com/cc-shared/assets/img/product-icons/svg/photoshop.svg
+illustrator: https://www.adobe.com/cc-shared/assets/img/product-icons/svg/illustrator.svg
+painter: https://www.adobe.com/cc-shared/assets/img/product-icons/svg/substance-3d-painter-64.svg
